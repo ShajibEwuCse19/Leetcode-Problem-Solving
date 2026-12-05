@@ -19,5 +19,5 @@ public:
     }
 };
 
-//TC: O(N)
+//TC: O(NlogN) - loop and map insert (logN)
 //SC: O(N)
