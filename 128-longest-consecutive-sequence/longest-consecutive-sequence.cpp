@@ -1,24 +1,22 @@
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        if (nums.empty()) return 0;
+        if (nums.empty())
+            return 0;
         int res = 1, n = nums.size();
-        unordered_map<int,int>isVisited;
+        unordered_map<int, int> len;
 
-        for (int i = 0; i < n; i++) {
-            if (isVisited[nums[i]] == 0) isVisited[nums[i]] = 1;
-            else continue; //skip duplicate
+        for (auto x : nums) {
+            if (len.count(x))continue;
+            len[x] = 1; // mark visited
 
-            // let seq: 4 5 7 8, came 6, we will update 6, 4 and 8 (outer most). If any duplicate came, we will skip. So, update outer most is enough.
-            // Now, final list = 4 5 6 7 8 and 4, 8 count = 5 
-            int leftLen = isVisited[nums[i] - 1];
-            int rightLen = isVisited[nums[i] + 1];
-            int total = leftLen + 1 + rightLen; //total = left + this + right counts
+            int leftLen = len.count(x - 1) ? len[x - 1] : 0;
+            int rightLen = len.count(x + 1) ? len[x + 1] : 0;
+            int total = leftLen + 1 + rightLen;
 
-            // Update true left and right outermost keys directly in the map
-            //isVisited[nums[i]-isVisited[nums[i]-1]] = isVisited[6-isVisited[6-1]] = isVisited[6-isVisited[5]] = isVisited[6-2] = isVisited[4] = total = 5
-            isVisited[nums[i] - leftLen] = total;  //isVisited[4] = total = 5
-            isVisited[nums[i] + rightLen] = total; //isVisited[8] = total = 5
+            //update the left and right most only
+            len[x - leftLen] = total;
+            len[x + rightLen] = total; 
 
             res = max(res, total);
         }
@@ -27,5 +25,5 @@ public:
     }
 };
 
-//TC: O(N)
-//SC: O(1)
+// TC: O(N)
+// SC: O(1)
