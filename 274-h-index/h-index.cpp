@@ -2,24 +2,18 @@ class Solution {
 public:
     int hIndex(vector<int>& citations) {
         int n = citations.size();
-        vector<int>buckets(n + 1, 0);
-        
-        //[3,0,6,1,5]
-        for (auto c : citations) { // n papers have max n hIdx and min 0 hIdx
-            buckets[min(c, n)]++;
-        } // [3,0,5,1,5]
+        sort(citations.begin(), citations.end());
 
-        // 2 papers [5, 5] has max 2 hIdx
-        // 3 papers [3, 5, 5] has max 3 hIdx
-        int papers = 0;
-        for (int i = n; i >= 0; i--) { // x papers have max i citations
-            papers += buckets[i];
-            if (papers >= i) return i; 
+        // 0 1, 3 ,6, 5
+        // The right part of 3 is equal or greater than 3; [all are valid hIdx]
+        for (int i = 0; i < n; i++) { 
+            int papers = n - i; //5, 4, 3...
+            if (citations[i] >= papers) return papers;
         }
 
         return 0;
     }
 };
 
-//TC: O(N)
-//SC: O(N)
+//TC: O(NlogN * N) - O(nlogn) <- sort + loop
+//SC: O(1)
