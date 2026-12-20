@@ -25,12 +25,13 @@ public:
     }
 
     int get(int index) {
-        if (index < 0 or index >= size) return -1; 
+        if (index < 0 or index >= size) return -1;
+
         ListNode* curr = dHead->next;
-        while (index > 0) { 
+        while(index > 0) {
             curr = curr->next;
             index--;
-        }
+        } 
 
         return curr->val;
     }
@@ -47,7 +48,7 @@ public:
         if (index < 0 or index > size) return;
 
         ListNode* prev = dHead;
-        for (int i = 0; i < index; i++) {
+        for (int i = 0; i < index; i++) { 
             prev = prev->next;
         }
 
@@ -58,7 +59,7 @@ public:
     }
 
     void deleteAtIndex(int index) {
-        if (index < 0 or index >= size) return; 
+        if (index < 0 or index >= size) return;
 
         ListNode* prev = dHead;
         for (int i = 0; i < index; i++) {
@@ -71,3 +72,13 @@ public:
         size--;
     }
 };
+
+/**
+ * Your MyLinkedList object will be instantiated and called as such:
+ * MyLinkedList* obj = new MyLinkedList();
+ * int param_1 = obj->get(index);
+ * obj->addAtHead(val);
+ * obj->addAtTail(val);
+ * obj->addAtIndex(index,val);
+ * obj->deleteAtIndex(index);
+ */
