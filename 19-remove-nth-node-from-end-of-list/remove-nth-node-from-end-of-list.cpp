@@ -11,35 +11,29 @@
 class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        auto curr = head;
-        int size = 1;
-        while (curr->next) {
-            size++;
-            curr = curr->next;
+        ListNode dummy(0, head); // object, NOT a pointer
+        ListNode* fast = &dummy; // &dummy gives a ListNode* pointer to dummy
+        ListNode* slow = &dummy;
+
+        // Moving fast to n position. 
+        for(int i = 0; i < n; i++) {
+            fast = fast->next;
         }
 
-        curr = nullptr; //current ptr
-        auto next = head; // next ptr [to Delete]
-        int idx = 0;
-
-        while (size - idx != n) { // find the node which need to delete
-            curr = next;
-            next = curr->next;
-            idx++;
+        //difference between slow and fast is n.
+        //So, when fast in the tail, then slow will be in the (NthFromEnd - 1)
+        while(fast->next) {
+            fast = fast->next;
+            slow = slow->next;
         }
 
-        if (curr == nullptr) {
-            head = next->next;
-            delete (curr);
-        } else {
-            curr->next = next->next;
-            delete (next);
-        }
+        ListNode* toDelete = slow->next;
+        slow->next = slow->next->next;
 
-        return head;
+        return dummy.next;
     }
 };
 
 //Note: If we want to remove/delete any node, we must need the previous node, or we'll lost the next ptr.
-//TC: O(N)
-//SC: O(1)
+// TC: O(N) — single pass
+// SC: O(1) — stack-allocated dummy node, no extra heap allocation
