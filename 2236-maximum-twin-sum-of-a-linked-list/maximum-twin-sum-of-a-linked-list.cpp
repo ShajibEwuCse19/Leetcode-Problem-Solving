@@ -11,46 +11,35 @@
 class Solution {
 public:
     int pairSum(ListNode* head) {
-        //extract size of the LinkedList
-        int size = 0;
-        ListNode* temp = head;
-        while(temp) {
-            size++;
-            temp = temp->next;
-        }
 
-        //define slow fast pointer
+        //find the second half. slow will be the head of second half
         ListNode* slow = head;
         ListNode* fast = head;
-
-        //find the second half of the list
-        int n = size / 2;
-        while(size > n) {
-            fast = fast->next;
-            size--;
+        while(fast and fast->next) {
+            slow = slow->next;
+            fast = fast->next->next;
         }
 
-        //Inplace reverse the second half, then tail will be the head of 2nd half list. e.g. 5->4->3->2 = (slow) 5->4->null || null<-3<-2 (fast)
+        //Inplace reverse of the second half. 
         ListNode* prev = nullptr;
-        while(fast) {
-            size++;
-            temp = fast;
-            fast = fast->next;
+        while(slow) {
+            ListNode* temp = slow;
+            slow = slow->next;
             temp->next = prev;
             prev = temp;
         }
+        
+        //Now two separate list. first half and second half
+        slow = head;
         fast = prev;
-
-        //Find the max result and return
-        int ans = -1;
+        int res = -1;
         while(fast) {
-            if(slow and fast)cout<<fast->val<<" ";
-            ans = max(ans, (fast->val + slow->val));
+            res = max(res, (fast->val + slow->val));
             slow = slow->next;
             fast = fast->next;
         }
 
-        return ans;
+        return res;
     }
 };
 
