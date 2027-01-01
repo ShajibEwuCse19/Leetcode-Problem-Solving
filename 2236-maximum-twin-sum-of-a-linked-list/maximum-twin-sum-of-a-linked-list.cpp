@@ -11,22 +11,48 @@
 class Solution {
 public:
     int pairSum(ListNode* head) {
-        vector<int>v;
-        while(head) {
-            v.push_back(head->val);
-            head = head->next;
+        //extract size of the LinkedList
+        int size = 0;
+        ListNode* temp = head;
+        while(temp) {
+            size++;
+            temp = temp->next;
         }
 
-        int l = 0, r = v.size() - 1, ans = -1;
-        while(l < r) {
-            ans = max(ans, v[l] + v[r]);
-            l++;
-            r--;
+        //define slow fast pointer
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        //find the second half of the list
+        int n = size / 2;
+        while(size > n) {
+            fast = fast->next;
+            size--;
+        }
+
+        //Inplace reverse the second half, then tail will be the head of 2nd half list. e.g. 5->4->3->2 = (slow) 5->4->null || null<-3<-2 (fast)
+        ListNode* prev = nullptr;
+        while(fast) {
+            size++;
+            temp = fast;
+            fast = fast->next;
+            temp->next = prev;
+            prev = temp;
+        }
+        fast = prev;
+
+        //Find the max result and return
+        int ans = -1;
+        while(fast) {
+            if(slow and fast)cout<<fast->val<<" ";
+            ans = max(ans, (fast->val + slow->val));
+            slow = slow->next;
+            fast = fast->next;
         }
 
         return ans;
     }
 };
 
-//TC: O(N) + O(N/2) = O(N)
-//SC: O(N)
+//TC: O(N) + O(N/2) + O(N/2) = O(2N) = O(N)
+//SC: O(1)
