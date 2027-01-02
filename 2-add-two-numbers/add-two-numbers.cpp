@@ -30,10 +30,10 @@ public:
             carry = sum / 10;
             result = result->next;
         }
-
+        
         return dummy.next;
     }
 };
 
-//TC: O(N)
-//SC: O(1)
+//TC: O(max(N,M))
+//SC: O(max(N,M)) - need to return the head after create the full result list.
